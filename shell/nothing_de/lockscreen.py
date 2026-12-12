@@ -40,8 +40,9 @@ KEY_ROWS = ["1234567890", "qwertyuiop", "asdfghjkl", "zxcvbnm", "!@#$%&*?-_.,/"]
 
 
 def _on_screen_keyboard(entry, compact=False):
-    """Keys that type into the password entry; ⌫ deletes, ↵ submits. Rows take the width
-    of the screen, like a phone keyboard. `compact`: lower keys for a flat (landscape) screen."""
+    """Keys that type into the password entry; ⌫ deletes, ↵ submits, ⇧ makes the next letter
+    upper case (tapped again: caps lock, a third time: off). Rows take the width of the
+    screen, like a phone keyboard. `compact`: lower keys for a flat (landscape) screen."""
     board = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6 if compact else 8)
     board.set_margin_top(6 if compact else 18)
     if compact:
@@ -56,8 +57,30 @@ def _on_screen_keyboard(entry, compact=False):
         key.connect("clicked", lambda *_: action())
         return key
 
+    shift = {"mode": 0}  # 0 off, 1 next letter, 2 caps lock
+    letters = []
+
+    def show_case():
+        for key, ch in letters:
+            key.set_label(ch.upper() if shift["mode"] else ch)
+        if shift["mode"]:
+            shift_key.add_css_class("n-key-accent")
+        else:
+            shift_key.remove_css_class("n-key-accent")
+        shift_key.set_label("⇪" if shift["mode"] == 2 else "⇧")
+
     def typed(ch):
-        return lambda: entry.set_text(entry.get_text() + ch)
+        def type_it():
+            out = ch.upper() if shift["mode"] and ch.isalpha() else ch
+            entry.set_text(entry.get_text() + out)
+            if shift["mode"] == 1:
+                shift["mode"] = 0
+                show_case()
+        return type_it
+
+    def toggle_shift():
+        shift["mode"] = (shift["mode"] + 1) % 3
+        show_case()
 
     widest = len(KEY_ROWS[0])
     for row in KEY_ROWS:
@@ -67,9 +90,15 @@ def _on_screen_keyboard(entry, compact=False):
         line.set_margin_start(int(pad * 46))
         line.set_margin_end(int(pad * 46))
         for ch in row:
-            line.append(press(ch, typed(ch)))
+            key = press(ch, typed(ch))
+            if ch.isalpha():
+                letters.append((key, ch))
+            line.append(key)
         board.append(line)
     bottom = Gtk.Box(spacing=5)
+    shift_key = press("⇧", toggle_shift)
+    shift_key.set_size_request(80, -1)
+    bottom.append(shift_key)
     back = press("⌫", lambda: entry.set_text(entry.get_text()[:-1]))
     back.set_size_request(80, -1)
     bottom.append(back)
