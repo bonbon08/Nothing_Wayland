@@ -125,11 +125,20 @@ springt der Cursor an den vom Spiel gewünschten Punkt), Tablet-v2.
 | `launcher.py` | App-Suche mit Rechner; Kacheln lassen sich ins Dock ziehen oder per Rechtsklick anheften. Das Overlay lässt den Bereich des Docks frei |
 | `control.py` | Kontrollzentrum |
 | `notifications.py` | Benachrichtigungsdienst |
-| `lockscreen.py` | Sperrbildschirm über `Gtk4SessionLock`; das Passwort prüft `unix_chkpwd` |
+| `lockscreen.py` | Sperrbildschirm über `Gtk4SessionLock`; das Passwort prüft `unix_chkpwd`. Mit eigener Bildschirmtastatur (⇧: nächster Buchstabe groß, zweimal: Feststelltaste) |
+| `phone.py` | Telefon-Oberfläche: Startbildschirm, Statusleiste, Home-Leiste |
+| `phone_extras.py` | Telefon: Lautstärke- und Helligkeitsanzeige, Ausschalt-Menü, automatisches Drehen |
+| `overview.py` | Übersicht aller Fenster als Kacheln |
+| `alt_tab.py` | Fensterwechsler für Alt + Tab |
+| `desktop_icons.py` | Apps als Symbole auf dem Schreibtisch |
+| `tray.py` | System-Tray (StatusNotifierItem) in der Leiste |
+| `thumbs.py` | Lädt verkleinerte Bilder im Hintergrund |
+| `widget_sdk.py` | Basis für eigene Widgets, siehe [Widget-SDK](WIDGET_SDK.md) |
 | `system.py` | Lautstärke (wpctl/pactl), Helligkeit (logind), Netzwerk (NM), Bluetooth, Energie (logind) |
 | `icons.py` | Nothing-Symbole: leitet aus dem App-Symbol ein einfarbiges Motiv ab (symbolische Variante, Motiv auf einfarbiger Fläche oder Silhouette) und zeichnet es auf einen runden Grund |
 | `apps.py` | Index der `.desktop`-Dateien: ordnet App-IDs und X11-Klassen den Apps zu |
 | `settings.py` | Die Einstellungs-App (eigener Prozess) |
+| `settings_net.py` | Einstellungsseiten für WLAN, LAN, Bluetooth und Mobilfunk |
 
 `bin/nothing-shell` lädt `libgtk4-layer-shell.so` per `LD_PRELOAD`. Das ist nötig, weil die Bibliothek
 vor `libwayland-client` geladen werden muss.

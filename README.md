@@ -62,6 +62,10 @@ Weitere Bilder: [Sperrbildschirm](docs/screenshots/lock.png) · [Rechtsklick-Men
 - **Sperrbildschirm:** große Punktmatrix-Uhr vor dem abgedunkelten Hintergrundbild, darunter das Benutzerbild
   (aus AccountsService oder `~/.face`, sonst der Anfangsbuchstabe auf der Kontrastfarbe). Während Musik läuft,
   zeigt eine Karte Titel, Cover und Steuerung.
+- **Telefon-Ansicht:** Bei hochkantem Bildschirm (oder mit `form: phone`) gibt es stattdessen einen Startbildschirm mit
+  App-Raster, Statusleiste und Home-Leiste, Wischgesten, automatisches Drehen und eine Bildschirmtastatur mit
+  Umschalttaste auf dem Sperrbildschirm. So läuft sie auch auf dem
+  [CMF Phone 1](https://github.com/bonbon08/cmf-phone1-arch).
 - **Leiste:** Systemmenü, Name der aktiven App mit Fenstermenü, Punkte für die Arbeitsflächen, Netzwerk,
   Lautstärke, Akku, Uhr mit Kalender.
 - **App-Symbole im Nothing-Stil:** Jede App bekommt automatisch ein einfarbiges Symbol auf einem runden,
@@ -133,6 +137,7 @@ Eigene Kürzel und Skripte steuern den Compositor über `nothing-msg`, siehe [IP
 | [Architektur](docs/ARCHITEKTUR.md) | Wie Compositor, Shell und Einstellungen zusammenspielen |
 | [Konfiguration](docs/KONFIGURATION.md) | Alle Schlüssel von `config.json`, Umgebungsvariablen, Dateipfade |
 | [IPC](docs/IPC.md) | Socket-Protokoll und `nothing-msg` |
+| [Widget-SDK](docs/WIDGET_SDK.md) | Eigene Widgets schreiben |
 | [Entwicklung & Tests](docs/ENTWICKLUNG.md) | Bauen, Code-Aufbau, Testen ohne Bildschirm und in einer VM |
 
 ## Stand und Grenzen
@@ -147,7 +152,7 @@ mangels Hardware in der VM nicht geprüft werden, ebenso wenig ein echter Google
 - Mehrere Monitore werden automatisch nebeneinander gesetzt; die Anordnung lässt sich nicht ändern.
   Skalieren und Abschalten geht unter Einstellungen → Bildschirme.
 - X11-Fenster bekommen eine schlichte Titelleiste mit drei Knöpfen und ohne Titeltext.
-- Fenster lassen sich nicht kacheln.
+- Kacheln geht nur durch Ziehen an den Rand; ein automatisches Kacheln gibt es nicht.
 
 ## Lizenz
 
