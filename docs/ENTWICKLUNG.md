@@ -57,6 +57,7 @@ pytest -m "not integration"  # nur Unit- und Statiktests (~2 s, ohne Compositor)
 ```
 
 - `tests/test_config.py`, `test_theme.py`, `test_widget_sdk.py`: reine Logik (Konfiguration, Farben, Widget-SDK)
+- `tests/test_audio.py`, `test_music.py`, `test_themes.py`, `test_input_devices.py`: Visualizer, Equalizer und Medien, Themes und Theme-Codes, Erkennung von Tastatur und Touchscreen
 - `tests/test_ipc.py`: IPC-Client gegen einen echten Unix-Socket (Ereignisse, Befehle, Wiederverbinden)
 - `tests/test_static.py`: alle Python-Dateien kompilieren und importieren, Shell-Skripte und `.desktop`-Dateien prüfen
 - `tests/test_compositor.py`: baut `nothing-wm`, startet ihn headless, prüft IPC, Arbeitsflächen, Beenden und dass die Shell läuft
