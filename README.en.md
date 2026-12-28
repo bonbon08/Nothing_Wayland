@@ -98,19 +98,19 @@ WLR_BACKENDS=wayland nothing-wm -s nothing-shell
 | Print | screenshot (`grim`) |
 | Super + Shift + Esc | log out |
 
-Your own shortcuts and scripts control the compositor through `nothing-msg`, see [IPC](docs/IPC.md).
+Your own shortcuts and scripts control the compositor through `nothing-msg`, see [IPC](docs/en/IPC.md).
 
 ## Documentation
 
-The detailed documents are in German:
+More documentation:
 
 | Page | Contents |
 |---|---|
-| [Architecture](docs/ARCHITEKTUR.md) | how compositor, shell and settings work together |
-| [Configuration](docs/KONFIGURATION.md) | all keys of `config.json`, environment variables, file paths |
-| [IPC](docs/IPC.md) | socket protocol and `nothing-msg` |
-| [Widget SDK](docs/WIDGET_SDK.md) | writing your own widgets |
-| [Development and tests](docs/ENTWICKLUNG.md) | building, code structure, testing headless and in a VM |
+| [Architecture](docs/en/ARCHITECTURE.md) | how compositor, shell and settings work together |
+| [Configuration](docs/en/CONFIGURATION.md) | all keys of `config.json`, environment variables, file paths |
+| [IPC](docs/en/IPC.md) | socket protocol and `nothing-msg` |
+| [Widget SDK](docs/en/WIDGET_SDK.md) | writing your own widgets |
+| [Development and tests](docs/en/DEVELOPMENT.md) | building, code structure, testing headless and in a VM |
 
 ## Status and limits
 
